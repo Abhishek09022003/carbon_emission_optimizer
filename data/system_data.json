@@ -1,0 +1,14 @@
+{
+    "timestamp": "2026-01-03 23:33:54",
+    "device_type": "laptop",
+    "total_processes": 305,
+    "estimated_power_watts": 686.35,
+    "carbon_emission_kg": 0.005433,
+    "recommendations": [
+        "Close 'chrome.exe' (Idle and consuming memory)",
+        "Close 'MemCompression' (Idle and consuming memory)",
+        "Close 'chrome.exe' (Idle and consuming memory)",
+        "Close 'Code.exe' (Idle and consuming memory)",
+        "Close 'MsMpEng.exe' (Idle and consuming memory)"
+    ]
+}

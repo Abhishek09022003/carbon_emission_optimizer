@@ -1,0 +1,383 @@
+/* =====================================================
+   GLOBAL RESET & VARIABLES
+===================================================== */
+:root {
+    --bg-dark: #0b1220;
+    --bg-light: #f4f6fb;
+
+    --card-dark: rgba(255, 255, 255, 0.06);
+    --card-light: #ffffff;
+
+    --text-dark: #e5e7eb;
+    --text-light: #1f2937;
+
+    --muted-dark: #94a3b8;
+    --muted-light: #6b7280;
+
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.15);
+
+    --yellow: #facc15;
+    --yellow-soft: rgba(250, 204, 21, 0.15);
+
+    --red: #ef4444;
+    --red-soft: rgba(239, 68, 68, 0.15);
+
+    --radius: 18px;
+    --blur: blur(14px);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* =====================================================
+   BODY THEMES
+===================================================== */
+body.dark {
+    background: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+body.light {
+    background: var(--bg-light);
+    color: var(--text-light);
+}
+
+/* =====================================================
+   HEADER / HERO
+===================================================== */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 40px;
+    background: linear-gradient(135deg, #022c22, #064e3b);
+}
+
+.hero-left h1 {
+    font-size: 34px;
+    color: var(--green);
+}
+
+.hero-left p {
+    margin-top: 6px;
+    color: #a7f3d0;
+}
+
+.live-status {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--green);
+}
+
+.hero-right {
+    display: flex;
+    gap: 14px;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.icon-btn:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+.container {
+    max-width: 1350px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* =====================================================
+   KPI GRID
+===================================================== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.kpi-card {
+    background: var(--card-dark);
+    backdrop-filter: var(--blur);
+    border-radius: var(--radius);
+    padding: 26px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+    animation: fadeUp 0.8s ease;
+}
+
+body.light .kpi-card {
+    background: var(--card-light);
+}
+
+.kpi-card i {
+    font-size: 30px;
+    color: var(--green);
+}
+
+.kpi-card h3 {
+    margin: 10px 0;
+    font-size: 16px;
+    color: var(--muted-dark);
+}
+
+body.light .kpi-card h3 {
+    color: var(--muted-light);
+}
+
+.kpi-card p {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+/* ECO SCORE */
+.eco-card {
+    border: 2px solid rgba(34, 197, 94, 0.4);
+}
+
+.eco-score {
+    font-size: 44px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+#ecoLabel {
+    font-size: 14px;
+    color: var(--muted-dark);
+}
+
+/* =====================================================
+   DAILY CARBON
+===================================================== */
+.daily-carbon {
+    margin-top: 45px;
+    background: var(--card-dark);
+    backdrop-filter: var(--blur);
+    padding: 30px;
+    border-radius: var(--radius);
+}
+
+body.light .daily-carbon {
+    background: var(--card-light);
+}
+
+.daily-carbon h2 {
+    color: var(--green);
+    margin-bottom: 16px;
+}
+
+.daily-box {
+    text-align: center;
+}
+
+.daily-value {
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+.daily-sub {
+    font-size: 14px;
+    color: var(--muted-dark);
+}
+
+/* =====================================================
+   CHARTS
+===================================================== */
+.charts-grid {
+    margin-top: 45px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 26px;
+}
+
+.chart-card {
+    background: var(--card-dark);
+    backdrop-filter: var(--blur);
+    padding: 26px;
+    border-radius: var(--radius);
+}
+
+body.light .chart-card {
+    background: var(--card-light);
+}
+
+.chart-card h3 {
+    margin-bottom: 14px;
+    color: var(--green);
+}
+
+/* =====================================================
+   BEFORE vs AFTER COMPARISON
+===================================================== */
+.comparison {
+    margin-top: 50px;
+}
+
+.comparison h2 {
+    margin-bottom: 20px;
+    color: var(--green);
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.compare-box {
+    padding: 26px;
+    border-radius: var(--radius);
+    text-align: center;
+    font-weight: bold;
+    background: var(--card-dark);
+    backdrop-filter: var(--blur);
+}
+
+body.light .compare-box {
+    background: var(--card-light);
+}
+
+.compare-box.before {
+    border-left: 6px solid var(--yellow);
+}
+
+.compare-box.after {
+    border-left: 6px solid var(--green);
+}
+
+.compare-box.saved {
+    border-left: 6px solid var(--red);
+}
+
+.compare-box h4 {
+    margin-bottom: 8px;
+    color: var(--muted-dark);
+}
+
+.compare-box p {
+    font-size: 28px;
+}
+
+/* =====================================================
+   OPTIMIZATION RECOMMENDATIONS
+===================================================== */
+.optimization {
+    margin-top: 55px;
+    background: var(--card-dark);
+    backdrop-filter: var(--blur);
+    padding: 30px;
+    border-radius: var(--radius);
+}
+
+body.light .optimization {
+    background: var(--card-light);
+}
+
+.optimization h2 {
+    margin-bottom: 20px;
+    color: var(--green);
+}
+
+.recommendations {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.reco {
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.reco.low {
+    background: var(--green-soft);
+    border-left: 5px solid var(--green);
+}
+
+.reco.medium {
+    background: var(--yellow-soft);
+    border-left: 5px solid var(--yellow);
+}
+
+.reco.high {
+    background: var(--red-soft);
+    border-left: 5px solid var(--red);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer {
+    margin-top: 60px;
+    padding: 18px;
+    background: #020617;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted-dark);
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   PRINT / PDF STYLES
+===================================================== */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    .icon-btn,
+    .live-status {
+        display: none;
+    }
+
+    .hero {
+        background: none;
+        color: black;
+    }
+
+    .kpi-card,
+    .chart-card,
+    .optimization,
+    .daily-carbon,
+    .compare-box {
+        box-shadow: none;
+        backdrop-filter: none;
+    }
+}

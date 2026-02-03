@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Carbon Emission Optimization Dashboard</title>
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Chart Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dark">
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+<header class="hero">
+    <div class="hero-left">
+        <h1>
+            <i class="fa-solid fa-leaf"></i>
+            Carbon Emission Optimization
+        </h1>
+        <p>Advanced Energy & Carbon Monitoring System</p>
+        <span class="live-status">● Live Monitoring</span>
+    </div>
+
+    <div class="hero-right">
+        <!-- Theme Toggle -->
+        <button id="themeToggle" class="icon-btn" title="Toggle Dark / Light">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Export PDF -->
+        <button id="exportPdf" class="icon-btn" title="Export PDF Report">
+            <i class="fa-solid fa-file-pdf"></i>
+        </button>
+    </div>
+</header>
+
+<!-- =====================================================
+     MAIN CONTAINER
+===================================================== -->
+<main class="container">
+
+    <!-- =================================================
+         KPI SECTION
+    ================================================= -->
+    <section class="kpi-grid">
+
+        <div class="kpi-card">
+            <i class="fa-solid fa-layer-group"></i>
+            <h3>Running Processes</h3>
+            <p id="processCount">--</p>
+        </div>
+
+        <div class="kpi-card">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>Power Usage</h3>
+            <p id="powerUsage">-- W</p>
+        </div>
+
+        <div class="kpi-card">
+            <i class="fa-solid fa-cloud"></i>
+            <h3>Carbon (Current)</h3>
+            <p id="carbonEmission">-- kg</p>
+        </div>
+
+        <div class="kpi-card eco-card">
+            <h3>Carbon Score</h3>
+            <div id="ecoScore" class="eco-score">--</div>
+            <span id="ecoLabel">Evaluating…</span>
+        </div>
+
+    </section>
+
+    <!-- =================================================
+         DAILY ACCUMULATION
+    ================================================= -->
+    <section class="daily-carbon">
+        <h2>
+            <i class="fa-solid fa-calendar-day"></i>
+            Daily Carbon Accumulation
+        </h2>
+
+        <div class="daily-box">
+            <p class="daily-value">
+                <span id="dailyCarbon">0.000</span> kg CO₂
+            </p>
+            <p class="daily-sub">
+                Total carbon emitted today by your system
+            </p>
+        </div>
+    </section>
+
+    <!-- =================================================
+         CHARTS
+    ================================================= -->
+    <section class="charts-grid">
+
+        <div class="chart-card">
+            <h3>Carbon Emission Trend</h3>
+            <canvas id="carbonChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Power Usage Trend</h3>
+            <canvas id="powerChart"></canvas>
+        </div>
+
+    </section>
+
+    <!-- =================================================
+         BEFORE vs AFTER OPTIMIZATION
+    ================================================= -->
+    <section class="comparison">
+
+        <h2>
+            <i class="fa-solid fa-scale-balanced"></i>
+            Before vs After Optimization
+        </h2>
+
+        <div class="comparison-grid">
+
+            <div class="compare-box before">
+                <h4>Before Optimization</h4>
+                <p id="beforeCarbon">-- kg</p>
+            </div>
+
+            <div class="compare-box after">
+                <h4>After Optimization</h4>
+                <p id="afterCarbon">-- kg</p>
+            </div>
+
+            <div class="compare-box saved">
+                <h4>Estimated Savings</h4>
+                <p id="carbonSaved">-- %</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =================================================
+         OPTIMIZATION RECOMMENDATIONS
+    ================================================= -->
+    <section class="optimization">
+
+        <h2>
+            <i class="fa-solid fa-lightbulb"></i>
+            Optimization Insights
+        </h2>
+
+        <div id="recommendations" class="recommendations">
+            <!-- JS inserts recommendation cards here -->
+        </div>
+
+    </section>
+
+</main>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+<footer>
+    <p>
+        Carbon Emission Optimization Mode • Sustainable Computing Project
+    </p>
+</footer>
+
+<!-- =====================================================
+     MAIN SCRIPT
+===================================================== -->
+<script src="dashboard.js"></script>
+
+</body>
+</html>

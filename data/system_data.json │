@@ -1,0 +1,10 @@
+{
+    "timestamp": "2026-01-03 12:00:00",
+    "device_type": "laptop",
+    "total_processes": 0,
+    "estimated_power_watts": 0,
+    "carbon_emission_kg": 0,
+    "recommendations": [
+        "System data will appear here after backend execution."
+    ]
+}
